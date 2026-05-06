@@ -1,0 +1,30 @@
+# ============================================================
+# current-redis.yaml
+# Snapshot values hiện tại của release my-redis
+# Tạo bằng: helm get values my-redis -n helm-lab > current-redis.yaml
+# ============================================================
+# Lưu ý: File này được generate tự động bởi Helm.
+# Nội dung thực tế sẽ phụ thuộc vào cấu hình đang chạy.
+# Đây là ví dụ output điển hình:
+ 
+USER-SUPPLIED VALUES:
+architecture: standalone
+auth:
+  enabled: true
+  # password: *** (ẩn bởi Helm vì lý do bảo mật)
+master:
+  persistence:
+    enabled: false
+  resources:
+    limits:
+      cpu: 250m
+      memory: 256Mi
+    requests:
+      cpu: 100m
+      memory: 128Mi
+  configuration: |
+    maxmemory 200mb
+    maxmemory-policy allkeys-lru
+replica:
+  replicaCount: 0
+ 

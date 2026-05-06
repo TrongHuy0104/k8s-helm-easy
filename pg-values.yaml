@@ -1,0 +1,44 @@
+# ============================================================
+# pg-values.yaml
+# Custom values for Bitnami PostgreSQL chart
+# Repo: https://charts.bitnami.com/bitnami
+# ============================================================
+ 
+auth:
+  # Tên database tuỳ chỉnh (ghi đè mặc định "postgres")
+  database: appdb
+ 
+  # Username tuỳ chỉnh (ghi đè mặc định "postgres")
+  username: appuser
+ 
+  # CẢNH BÁO: Password phải truyền qua CLI hoặc existingSecret
+  # Truyền qua: --set auth.password=pgSecurePass123
+  # hoặc:       --set auth.postgresPassword=pgAdminPass456
+  # password: ""          # password cho user appuser
+  # postgresPassword: ""  # password cho superuser postgres
+ 
+primary:
+  persistence:
+    enabled: true
+    # Kích thước storage 8GB theo yêu cầu
+    size: 8Gi
+    # StorageClass: để trống để dùng default StorageClass của cluster
+    # storageClass: ""
+ 
+  resources:
+    requests:
+      cpu: 250m
+      memory: 256Mi
+    limits:
+      cpu: 500m
+      memory: 512Mi
+ 
+  # Tuỳ chỉnh cấu hình PostgreSQL
+  extendedConfiguration: |
+    max_connections = 100
+    shared_buffers = 128MB
+    log_min_duration_statement = 1000
+ 
+readReplicas:
+  replicaCount: 0
+ 

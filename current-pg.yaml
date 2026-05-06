@@ -1,0 +1,32 @@
+# ============================================================
+# current-pg.yaml
+# Snapshot values hiện tại của release my-db (PostgreSQL)
+# Tạo bằng: helm get values my-db -n helm-lab > current-pg.yaml
+# ============================================================
+# Lưu ý: File này được generate tự động bởi Helm.
+# Nội dung thực tế sẽ phụ thuộc vào cấu hình đang chạy.
+# Đây là ví dụ output điển hình:
+ 
+USER-SUPPLIED VALUES:
+auth:
+  database: appdb
+  username: appuser
+  # password: *** (ẩn bởi Helm vì lý do bảo mật)
+  # postgresPassword: *** (ẩn bởi Helm vì lý do bảo mật)
+primary:
+  persistence:
+    enabled: true
+    size: 8Gi
+  resources:
+    requests:
+      cpu: 250m
+      memory: 256Mi
+    limits:
+      cpu: 500m
+      memory: 512Mi
+  extendedConfiguration: |
+    max_connections = 100
+    shared_buffers = 128MB
+    log_min_duration_statement = 1000
+readReplicas:
+  replicaCount: 0

@@ -1,0 +1,40 @@
+# ============================================================
+# redis-values.yaml
+# Custom values for Bitnami Redis chart
+# Repo: https://charts.bitnami.com/bitnami
+# ============================================================
+ 
+# Chế độ standalone (không dùng Sentinel/Replication)
+architecture: standalone
+ 
+auth:
+  # Bật xác thực (mặc định là true)
+  enabled: true
+  # CẢNH BÁO: Không nên để password ở đây trong production.
+  # Dùng --set auth.password=<secret> khi chạy helm install
+  # hoặc dùng existingSecret để tham chiếu Kubernetes Secret.
+  # Dòng dưới đây chỉ là placeholder, password thực sự truyền qua CLI.
+  # password: "" # Truyền qua: --set auth.password=starci123
+ 
+master:
+  persistence:
+    # Tắt persistence để tiết kiệm tài nguyên trong môi trường lab
+    enabled: false
+ 
+  resources:
+    requests:
+      cpu: 100m
+      memory: 128Mi
+    limits:
+      cpu: 250m
+      memory: 256Mi
+ 
+  # Cấu hình Redis thêm (tuỳ chọn)
+  configuration: |
+    maxmemory 200mb
+    maxmemory-policy allkeys-lru
+ 
+replica:
+  # Trong standalone mode, replica count nên là 0
+  replicaCount: 0
+ 
